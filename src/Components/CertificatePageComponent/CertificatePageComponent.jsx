@@ -3,17 +3,15 @@ import "../../assets/style/CSS/CertificatePageComponent/CertificatePageComponent
 import certificate from "../../assets/files/certificate/Ineuron_Certificate.png";
 
 const CertificatePageComponent = () => {
-  const handleCertificateClick = () => {
-    window.open("https://drive.google.com/file/d/1ph2UeBS4QUhxchc-_-XlkjyCOWj1Npz7/view?usp=sharing", "_blank");
-  };
-
   return (
     <div className="certificate-page-div">
       <span className="certificate-page-heading-span">Skill Certifications</span>
       <div className="certificate-page-certificates-div">
-        <div
+        <a
           className="certificate-page-certificate-img-outer-div"
-          onClick={handleCertificateClick}
+          href="https://drive.google.com/file/d/1ph2UeBS4QUhxchc-_-XlkjyCOWj1Npz7/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <div className="certificate-page-certificate-img-with-detail-div">
             <img
@@ -25,7 +23,7 @@ const CertificatePageComponent = () => {
               Full Stack Data Science - Ineuron
             </div>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   );

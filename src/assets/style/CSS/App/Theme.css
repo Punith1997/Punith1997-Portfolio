@@ -76,7 +76,7 @@ body,
 [data-theme="light"] .contact-page-heading-span,
 [data-theme="light"] .contact-page-content-div p span,
 [data-theme="light"] .contact-page-hello-button-span {
-  background: linear-gradient(90deg, #00a35c -1.88%, #3d4fc4 50.56%);
+  background: linear-gradient(90deg, #00804b -1.88%, #3d4fc4 50.56%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -202,3 +202,13 @@ body,
 [data-theme="light"] .animated-text {
   color: #4a5878;
 }
+
+/* More legible small gradient text and icons without changing the theme. */
+[data-theme="dark"] .services-page-single-card-div-span,
+[data-theme="dark"] .experience-page-single-card-role-heading-div,
+[data-theme="dark"] .home-page-about-info-open-resume-span,
+[data-theme="dark"] .contact-page-hello-button-span {
+  background-image: linear-gradient(90deg, #12ff7d, #8493ff);
+}
+[data-theme="light"] .services-page-single-card-div i { color: #146b79; }
+[data-theme="light"] .contact-page-content-div p a { color: #1767a1; }

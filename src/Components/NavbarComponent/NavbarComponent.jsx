@@ -27,7 +27,12 @@ const NavbarComponent = ({
   };
 
   const handleScrollTo = (sectionRef) => {
-    sectionRef.current.scrollIntoView({ behavior: "smooth" });
+    setIsHamburgerOpen(false);
+    sectionRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant" : "smooth",
+      block: "start",
+    });
   };
 
   // Detect clicks outside menu
@@ -43,89 +48,54 @@ const NavbarComponent = ({
       }
     };
 
+    const handleEscape = (event) => {
+      if (event.key === "Escape" && isHamburgerOpen) {
+        setIsHamburgerOpen(false);
+        hamburgericonref.current?.focus();
+      }
+    };
     window.addEventListener("click", handleClickOutside);
-
-    return () => window.removeEventListener("click", handleClickOutside);
-  }, []);
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      window.removeEventListener("click", handleClickOutside);
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [isHamburgerOpen]);
 
   return (
     <nav className="navbar">
       <div className="navbar-div">
         <div className="navbar-div-left">
-          {isHamburgerOpen ? (
-            <svg
-              viewBox="0 0 24 24"
-              className={`navbar-hamburger ${isHamburgerOpen ? "opened" : ""}`}
-              onClick={handleHamburgerClick}
-              ref={hamburgericonref}
-              style={{ pointerEvents: "none" }} // KEY FIX!
-            >
-              <g style={{ pointerEvents: "none" }}>
-                <line
-                  x1="4"
-                  y1="4"
-                  x2="20"
-                  y2="20"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1="20"
-                  y1="4"
-                  x2="4"
-                  y2="20"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </g>
-            </svg>
-          ) : (
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              className="navbar-hamburger"
-              onClick={handleHamburgerClick}
-              ref={hamburgericonref}
-              style={{ pointerEvents: "none" }} // KEY FIX!
-            >
-              <g style={{ pointerEvents: "none" }}>
-                <rect
-                  x="0"
-                  y="0"
-                  width="100%"
-                  height="3"
-                  fill="currentColor"
-                  rx="1.5"
-                />
-                <rect
-                  x="0"
-                  y="10"
-                  width="100%"
-                  height="3"
-                  fill="currentColor"
-                  rx="1.5"
-                />
-                <rect
-                  x="0"
-                  y="20"
-                  width="100%"
-                  height="3"
-                  fill="currentColor"
-                  rx="1.5"
-                />
-              </g>
-            </svg>
-          )}
+          <button
+            type="button"
+            className={`navbar-hamburger ${isHamburgerOpen ? "opened" : ""}`}
+            onClick={handleHamburgerClick}
+            ref={hamburgericonref}
+            aria-label={isHamburgerOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isHamburgerOpen}
+            aria-controls={isHamburgerOpen ? "portfolio-navigation" : undefined}
+          >
+            {isHamburgerOpen ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="4" y1="4" x2="20" y2="20" />
+                <line x1="20" y1="4" x2="4" y2="20" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="0" y="0" width="100%" height="3" fill="currentColor" rx="1.5" />
+                <rect x="0" y="10" width="100%" height="3" fill="currentColor" rx="1.5" />
+                <rect x="0" y="20" width="100%" height="3" fill="currentColor" rx="1.5" />
+              </svg>
+            )}
+          </button>
 
-          <h2
+          <button
+            type="button"
             className="navbar-heading"
             onClick={() => handleScrollTo(homeSectionRef)}
           >
             {"{ punith.aj.co }"}
-          </h2>
+          </button>
         </div>
 
         <div className="navbar-div-right">
@@ -155,7 +125,7 @@ const NavbarComponent = ({
       </div>
 
       {isHamburgerOpen && (
-        <div className="hamburger-menu" ref={hamburgermenuref}>
+        <div className="hamburger-menu" id="portfolio-navigation" ref={hamburgermenuref}>
           <ul className="hamburger-menu-options">
             <li
               className={
@@ -164,6 +134,14 @@ const NavbarComponent = ({
                   : "hamburger-menu-single-option-list"
               }
               onClick={() => handleScrollTo(servicesSectionRef)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleScrollTo(servicesSectionRef);
+                }
+              }}
             >
               <span
                 className={
@@ -181,6 +159,14 @@ const NavbarComponent = ({
                   : "hamburger-menu-single-option-list"
               }
               onClick={() => handleScrollTo(aboutSectionRef)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleScrollTo(aboutSectionRef);
+                }
+              }}
             >
               <span
                 className={
@@ -198,6 +184,14 @@ const NavbarComponent = ({
                   : "hamburger-menu-single-option-list"
               }
               onClick={() => handleScrollTo(skillsSectionRef)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleScrollTo(skillsSectionRef);
+                }
+              }}
             >
               <span
                 className={
@@ -215,6 +209,14 @@ const NavbarComponent = ({
                   : "hamburger-menu-single-option-list"
               }
               onClick={() => handleScrollTo(certificateSectionRef)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleScrollTo(certificateSectionRef);
+                }
+              }}
             >
               <span
                 className={
@@ -232,6 +234,14 @@ const NavbarComponent = ({
                   : "hamburger-menu-single-option-list"
               }
               onClick={() => handleScrollTo(contactSectionRef)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  handleScrollTo(contactSectionRef);
+                }
+              }}
             >
               <span
                 className={
@@ -245,26 +255,8 @@ const NavbarComponent = ({
           </ul>
 
           <div className="social-icons">
-            <i
-              className="fab fa-linkedin"
-              onClick={() =>
-                window.open(
-                  "https://www.linkedin.com/in/punith-aj-aa3801190/",
-                  "_blank",
-                  "noopener,noreferrer",
-                )
-              }
-            ></i>
-            <i
-              className="fab fa-github"
-              onClick={() =>
-                window.open(
-                  "https://github.com/Punith1997",
-                  "_blank",
-                  "noopener,noreferrer",
-                )
-              }
-            ></i>
+            <a href="https://www.linkedin.com/in/punith-aj-aa3801190/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="fab fa-linkedin" aria-hidden="true"></i></a>
+            <a href="https://github.com/Punith1997" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i className="fab fa-github" aria-hidden="true"></i></a>
           </div>
           <p className="footer-text">Coded by Punith AJ</p>
         </div>

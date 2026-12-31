@@ -56,349 +56,239 @@ body::-webkit-scrollbar-button {
   display: none;
 }
 
-@media screen and (max-width: 1350px) {
-  body {
-    /* background-color: red; */
-  }
-
-  .navbar {
-    height: 6vh;
-  }
-
-  .home-page-div {
-    flex-direction: column;
-    height: auto;
-    padding-top: 6vh;
-    min-height: 94vh;
-  }
-
-  .services-page-div {
-    min-height: 94vh;
-    padding-top: 6vh;
-  }
-
-  .skills-experience-page-div {
-    min-height: 94vh;
-    padding-top: 6vh;
-  }
-
-  .about-page-div {
-    min-height: 94vh;
-    padding-top: 6vh;
-  }
-
-  .skills-experience-page-div{
-    min-height: 94vh;
-  padding-top: 6vh;
+/* Shared responsive layout. Each section remains at least one viewport tall,
+   including the fixed navigation offset; longer content scrolls normally. */
+:root {
+  --navbar-height: clamp(64px, 8vh, 88px);
+  --section-gutter: clamp(16px, 5vw, 100px);
+  --section-gap: clamp(16px, 3vw, 40px);
+  --section-title: clamp(1.75rem, 3.5vw, 3.5rem);
+  --body-text: clamp(0.9375rem, 1.3vw, 1.25rem);
 }
 
-.certificate-page-div{
-  min-height: 94vh;
-  padding-top: 6vh;
+*, *::before, *::after { box-sizing: border-box; }
+body { overflow-wrap: break-word; }
+#root { width: 100%; min-width: 0; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid #5161f3; outline-offset: 4px; }
+
+.home-page-div, .services-page-div, .about-page-div,
+.skills-experience-page-div, .certificate-page-div, .contact-page-div {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  padding: calc(var(--navbar-height) + var(--section-gap))
+    var(--section-gutter) var(--section-gap);
 }
 
-.contact-page-div{
-  min-height: 94vh;
-  padding-top: 6vh;
+.services-page-heading-span, .about-page-heading-span,
+.skills-page-heading-span, .experience-page-heading-span,
+.certificate-page-heading-span, .contact-page-heading-span {
+  font-size: var(--section-title);
+  line-height: 1.25;
+  cursor: default;
 }
-
-  .about-page-details-div {
-    flex-direction: column;
-    height: auto;
-    width: 98%;
-  }
-
-  .skills-page-cards-div {
-    gap: 3em;
-  }
-
-  .skills-page-single-card-div {
-    flex: 0 1 100%;
-  }
-
-  .about-page-info-div,
-  .about-page-photo-div {
-    flex: none;
-  }
-
-  .about-page-info-div {
-    font-size: 1em;
-  }
-
-  .about-page-photo-div > img {
-    width: 40%;
-    height: 55vh;
-  }
-
-  .services-page-single-card-div {
-    width: 40%;
-  }
-
-  .home-page-about {
-    flex: 1;
-  }
-
-  .home-page-photo {
-    margin-top: 15vh;
-  }
-
-  .home-page-photo-div-1 {
-    width: 30%;
-    height: 35vh;
-  }
-
-  .navbar-heading {
-    font-size: 1.55vh;
-  }
-
-  .navbar-hamburger,
-  .navbar-theme-changer {
-    inline-size: 1.8vh;
-    padding-inline: 0.5em;
-    height: 70%;
-  }
-
-  .home-page-about-info-text-1 {
-    font-size: 2em;
-  }
-
-  .home-page-about-info-text-2 {
-    font-size: 3em;
-  }
-
-  .services-page-heading-span {
-    font-size: 3em;
-  }
-
-  .about-page-heading-span {
-    font-size: 3em;
-  }
-
-  .skills-page-heading-span {
-    font-size: 3em;
-  }
-
-  .experience-page-heading-span{
-    font-size: 3em;
-  }
-
-  .certificate-page-heading-span{
-    font-size: 3em;
-  }
-  .contact-page-heading-span{
-    font-size: 3em;
-  }
-
-  .certificate-page-certificate-img{
-    width: 600px;
-    height:350px;
-  }
-
-  .home-page-about-info-paragraph-1 {
-    font-size: 1.4em;
-    width: 90%;
-  }
-
-  .services-page-paragraph {
-    font-size: 1.4em;
-    width: 90%;
-  }
-
-  .experience-page-info-div{
-    font-size: 1.4em;
-  }
-
-  .experience-page-single-card-role-heading-div{
-    font-size: 1.4em;
-  }
-
-  .experience-page-single-card-year-div{
-    font-size: 0.9em;
-  }
-
-  .experience-page-single-card-role-heading-company-div{
-    font-size: 0.9em;
-  }
-
-  
-
-  .experience-page-single-card-experience-section-single-detail-div h3{
-    font-size: 1.3em;
-  }
-
-  .experience-page-single-card-experience-section-single-skill-div{
-    font-size: 0.9em;
-  }
-
-  .navbar-resume {
-    height: 80%;
-    font-size: 1.5vh;
-    padding-inline: 0.5em;
-  }
-
-  .home-page-about-info-open-resume {
-    width: 100px;
-    font-size: small;
-    font-weight: 600;
-  }
-}
-
-@media screen and (max-width: 800px) {
-  .navbar-heading {
-    font-size: 1.8vh;
-  }
-
-  .navbar-div-left,
-  .navbar-div-right {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .home-page-div {
-    margin-left: 10%;
-  }
-
-  .home-page-about-info-text-1 {
-    font-size: 1.8em;
-  }
-
-  .home-page-about-info-text-2 {
-    font-size: 2em;
-  }
-
-  .services-page-heading-span {
-    font-size: 1.5em;
-  }
-
-  .about-page-heading-span {
-    font-size: 1.5em;
-  }
-
-  .skills-page-heading-span {
-    font-size: 1.5em;
-  }
-
-  .experience-page-heading-span{
-    font-size: 1.5em;
-  }
-
-  .skills-page-cards-div {
-    font-size: 0.5em;
-  }
-
-  .services-page-single-card-div {
-    width: 100%;
-  }
-
-  .home-page-about-info-paragraph-1 {
-    font-size: 1em;
-  }
-
-  .services-page-paragraph {
-    font-size: 1em;
-  }
-
-  .experience-page-info-div{
-    font-size: 1em;
-  }
-
-  .about-page-info-div {
-    font-size: 0.8em;
-  }
-
-  .experience-page-single-card-div{
-    width: 100%;
-  }
-
-  .experience-page-single-card-role-heading-div{
-    font-size: 0.9em;
-  }
-
-  .experience-page-single-card-role-heading-company-div{
-    font-size: 0.6em;
-  }
-
-  .experience-page-single-card-role-div{
-    width: 60%;
-  }
-
-  .experience-page-single-card-year-div{
-    font-size: 0.5em;
-  }
-
-  .experience-page-single-card-experience-section-single-detail-div h3{
-    font-size: 0.8em;
-  }
-
-  .experience-page-single-card-experience-section-single-skill-div{
-    font-size: 0.7em;
-    padding: 2px;
-  }
-
-  .experience-page-single-card-experience-section-single-skill-outer-div{
-    padding: 0.1px;
-  }
-
-  .experience-page-single-card-experience-section-details-div ul {
-    font-size: 0.7em;
-}
-
-.experience-page-single-card-experience-section-details-div{
-  padding: 0px;
-}
-
-.certificate-page-heading-span{
-  font-size: 1.5em;
-}
-
-.contact-page-content-div{
-  margin-left: 0px;
-  margin-right: 0px;
-}
-
-.contact-page-info-paragraph{
+.home-page-about-info-paragraph-1, .services-page-paragraph,
+.about-page-info-div > p, .experience-page-info-div, .contact-page-content-div p {
+  font-size: var(--body-text);
+  line-height: 1.7;
   width: 100%;
 }
 
-.contact-page-heading-span{
-  font-size: 1.5em;
+/* Navigation shares the exact same height as the section offset. */
+.navbar { top: 0; left: 0; height: var(--navbar-height); }
+.navbar-div { justify-content: space-between; gap: 8px; padding-inline: clamp(8px, 2.2vw, 30px); }
+.navbar-div-left, .navbar-div-right {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  gap: clamp(6px, 1.2vw, 15px);
 }
-
-.certificate-page-certificates-div{
+.navbar-div-right { flex-shrink: 0; }
+.navbar-heading { margin: 0; padding: 0; border: 0; font-family: inherit; font-weight: 700; font-size: clamp(0.875rem, 2.1vw, 1.75rem); white-space: nowrap; }
+.navbar-hamburger, .navbar-theme-changer {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 11px;
+  display: inline-flex;
+  justify-content: center;
   align-items: center;
-  padding: 0px;
+  border: 0;
+  border-radius: 8px;
 }
-
-.certificate-page-certificate-img{
-  width:250px;
-  height:300px;
+.navbar-hamburger svg { width: 100%; height: 100%; color: inherit; }
+.navbar-hamburger rect { fill: var(--navbar-hamburger-color); stroke: var(--navbar-hamburger-color); }
+.navbar-hamburger.opened line { stroke: #1b1b1b; }
+@media (hover: hover) and (pointer: fine) {
+  .navbar-hamburger:hover rect { fill: #1b1b1b; stroke: #1b1b1b; }
 }
-
-.certificate-page-certificate-img-detail{
-  font-size:0.7em;
+.navbar-theme-changer { font-size: 1.125rem; }
+.navbar-resume { min-height: 44px; padding: 0 10px; font-size: clamp(0.75rem, 1.25vw, 1rem); }
+.hamburger-menu {
+  top: 100%;
+  width: min(300px, 100%);
+  max-height: calc(100vh - var(--navbar-height));
+  max-height: calc(100dvh - var(--navbar-height));
+  overflow-y: auto;
 }
+.hamburger-menu-options { padding: 8px 20px; }
+.hamburger-menu-single-option-list, .hamburger-menu-single-option-list-inview {
+  min-height: 44px;
+  margin-top: 0;
+  padding-block: 8px;
+}
+.social-icons i { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 
+/* Home illustration and its offset gradient frame form one centered group. */
+.home-page-div { display: flex; align-items: center; gap: var(--section-gap); }
+.home-page-about { flex: 2 1 0; min-width: 0; }
+.home-page-about-info-div { height: auto; }
+.home-page-about-info-text-1 { font-size: clamp(1.65rem, 3vw, 3rem); line-height: 1.25; }
+.home-page-about-info-text-2 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.2; }
+.home-page-photo { flex: 1 1 0; min-width: 0; margin: 0; }
+.home-page-photo-div-1 {
+  width: min(100%, 420px);
+  height: auto;
+  padding: 0 12px 12px 0;
+  background: none;
+  isolation: isolate;
+}
+.home-page-photo-div-1::before {
+  inset: 12px 0 0 12px;
+  background: linear-gradient(var(--body-color), var(--body-color)) padding-box,
+    linear-gradient(90deg, #12ff7d, #5161f3) border-box;
+  border: 3px solid transparent;
+}
+.home-page-photo-div-1 > img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  bottom: auto;
+  right: auto;
+  object-fit: contain;
+}
+.home-page-about-info-open-resume, .contact-page-hello-button-div { min-height: 44px; }
 
-  .about-page-photo-div > img {
-    width: 70%;
-    height: 35vh;
+/* Centered flexible rows keep the last two of five cards balanced. */
+.services-page-cards-div {
+  width: 100%;
+  gap: var(--section-gap);
+  justify-content: center;
+  align-items: stretch;
+}
+.services-page-single-card-div {
+  flex: 0 1 calc((100% - 2 * var(--section-gap)) / 3);
+  min-width: 0;
+  width: auto;
+  padding: clamp(16px, 2vw, 24px);
+  gap: 10px;
+}
+.services-page-single-card-div i { font-size: clamp(1.75rem, 3vw, 2.5rem); color: #369bae; }
+.services-page-single-card-div-span {
+  width: 100%;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+.services-page-single-card-div p { margin: 0; font-size: clamp(0.9375rem, 1.1vw, 1.125rem); line-height: 1.6; }
+
+.about-page-details-div { gap: var(--section-gap); width: 100%; align-items: center; }
+.about-page-info-div { flex: 2 1 0; min-width: 0; }
+.about-page-photo-div { flex: 1 1 0; min-width: 0; width: 100%; }
+.about-page-photo-div > img { display: block; width: min(100%, 460px); height: auto; object-fit: contain; }
+
+/* Keep the skills and experience content readable without shrinking it
+   artificially on narrow screens. */
+.experience-page-div, .skills-page-cards-div { width: 100%; }
+.skills-page-cards-div { gap: var(--section-gap); font-size: 1rem; }
+.skills-page-single-card-div { min-width: 0; }
+.skills-page-single-card-heading-div { font-size: clamp(1rem, 1.6vw, 1.5rem); }
+.skills-page-single-card-single-skill-div { font-size: clamp(0.8125rem, 1.1vw, 1rem); }
+.experience-page-cards-div { gap: var(--section-gap); }
+.experience-page-single-card-div { width: min(100%, 1200px); min-width: 0; padding-bottom: 20px; }
+.experience-page-single-card-header-div {
+  height: auto;
+  padding: clamp(14px, 2vw, 24px);
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.experience-page-single-card-role-div { width: auto; flex: 1 1 240px; min-width: 0; padding: 0; }
+.experience-page-single-card-role-heading-div { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.4; cursor: default; }
+.experience-page-single-card-role-heading-company-div,
+.experience-page-single-card-year-div { font-size: clamp(0.875rem, 1.2vw, 1.125rem); line-height: 1.5; }
+.experience-page-single-card-year-div { height: auto; }
+.experience-page-single-card-experience-section-div { width: 100%; padding: 16px clamp(14px, 2vw, 24px) 0; }
+.experience-page-single-card-experience-section-details-div { padding: 0; }
+.experience-page-single-card-experience-section-details-div h3 { font-size: clamp(1rem, 1.6vw, 1.375rem); line-height: 1.5; }
+.experience-page-single-card-experience-section-details-div ul { font-size: clamp(0.9375rem, 1.2vw, 1.125rem); line-height: 1.6; }
+.experience-page-single-card-experience-section-single-skill-div { font-size: clamp(0.8125rem, 1vw, 0.9375rem); padding: 4px 7px; }
+.experience-page-single-card-experience-section-single-skill-outer-div { padding: 2px; border-width: 2px; }
+
+/* Preserve the full-screen certificate section, with a centered, undistorted
+   certificate and a natural height for the image and caption. */
+.certificate-page-div { display: flex; flex-direction: column; gap: var(--section-gap); }
+.certificate-page-certificates-div { min-height: 0; flex: 1; align-items: center; padding: 0; }
+.certificate-page-certificate-img-outer-div {
+  width: min(100%, 720px);
+  width: min(100%, 720px, max(220px, calc((100dvh - var(--navbar-height) - 3 * var(--section-gap) - 1.25 * var(--section-title) - 52px) * 1.2146)));
+  color: inherit; text-decoration: none; }
+.certificate-page-certificate-img-with-detail-div { width: 100%; overflow: hidden; }
+.certificate-page-certificate-img { width: 100%; height: auto; display: block; object-fit: contain; }
+.certificate-page-certificate-img-detail { font-size: clamp(0.875rem, 1.15vw, 1rem); }
+
+/* Contact remains a standalone full-height section. */
+.contact-page-div { display: flex; flex-direction: column; }
+.contact-page-content-div {
+  flex: 1;
+  width: min(100%, 780px);
+  margin: 0 auto;
+  min-height: 0;
+  gap: var(--section-gap);
+}
+.contact-page-social-icons { flex-wrap: wrap; justify-content: center; }
+.contact-page-social-icons a, .social-icons a { color: inherit; text-decoration: none; }
+.contact-page-content-div a { text-decoration: none; }
+.contact-page-social-icons i { min-width: 44px; min-height: 44px; display: inline-flex; justify-content: center; align-items: center; }
+
+@media (max-width: 1350px) {
+  .home-page-div, .about-page-details-div { flex-direction: column; align-items: stretch; }
+  .home-page-about, .home-page-photo, .about-page-info-div, .about-page-photo-div { flex: none; }
+  .home-page-div { justify-content: center; }
+  .home-page-photo-div-1 { width: min(100%, 380px); }
+  .about-page-photo-div > img { width: min(100%, 420px); }
+}
+@media (max-width: 1350px) {
+  .services-page-single-card-div { flex-basis: calc((100% - var(--section-gap)) / 2); }
+  .skills-page-single-card-div { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  :root { --section-gutter: 16px; --section-gap: 20px; --navbar-height: 64px; }
+  .services-page-single-card-div { flex-basis: 100%; }
+  .home-page-photo-div-1 { width: min(100%, 320px); }
+  .about-page-photo-div > img { width: min(100%, 340px); }
+  .experience-page-single-card-role-div { flex-basis: 100%; }
+  .contact-page-content-div { justify-content: space-evenly; }
+  .animated-text { font-size: clamp(1.5rem, 7vw, 2.5rem); }
+}
+@media (hover: none), (pointer: coarse) {
+  .hover-effect { display: none; }
+  .navbar-hamburger:not(.opened):hover {
+    background-color: var(--navbar-hamburger-background-color);
+    color: var(--navbar-hamburger-color);
   }
-
-  .about-page-details-div{
-    width: 90%;
-  }
-
-  .home-page-photo {
-    margin-top: 7vh;
-    /* margin-top: 0px; */
-  }
-
-  .home-page-photo-div-1 {
-    height: 25vh;
-    width: 50%;
-  }
-
-  .animated-text{
-    font-size: 2em;
-  }
+  .services-page-single-card-div:hover,
+  .certificate-page-certificate-img-outer-div:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .hover-effect { display: none; }
+  .hamburger-menu { animation: none !important; }
 }
