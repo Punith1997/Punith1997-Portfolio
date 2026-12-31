@@ -60,10 +60,16 @@ body::-webkit-scrollbar-button {
    including the fixed navigation offset; longer content scrolls normally. */
 :root {
   --navbar-height: clamp(64px, 8vh, 88px);
+  /* Use the stable full viewport, not the changing browser toolbar height. */
+  --section-viewport-height: 100vh;
   --section-gutter: clamp(16px, 5vw, 100px);
   --section-gap: clamp(16px, 3vw, 40px);
   --section-title: clamp(1.75rem, 3.5vw, 3.5rem);
   --body-text: clamp(0.9375rem, 1.3vw, 1.25rem);
+}
+
+@supports (height: 100lvh) {
+  :root { --section-viewport-height: 100lvh; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -78,7 +84,7 @@ img { max-width: 100%; }
   max-width: 1800px;
   margin: 0 auto;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: var(--section-viewport-height);
   height: auto;
   padding: calc(var(--navbar-height) + var(--section-gap))
     var(--section-gutter) var(--section-gap);
@@ -238,7 +244,7 @@ img { max-width: 100%; }
 .certificate-page-certificates-div { min-height: 0; flex: 1; align-items: center; padding: 0; }
 .certificate-page-certificate-img-outer-div {
   width: min(100%, 720px);
-  width: min(100%, 720px, max(220px, calc((100dvh - var(--navbar-height) - 3 * var(--section-gap) - 1.25 * var(--section-title) - 52px) * 1.2146)));
+  width: min(100%, 720px, max(220px, calc((var(--section-viewport-height) - var(--navbar-height) - 3 * var(--section-gap) - 1.25 * var(--section-title) - 52px) * 1.2146)));
   color: inherit; text-decoration: none; }
 .certificate-page-certificate-img-with-detail-div { width: 100%; overflow: hidden; }
 .certificate-page-certificate-img { width: 100%; height: auto; display: block; object-fit: contain; }

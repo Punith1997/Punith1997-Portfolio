@@ -220,12 +220,8 @@ import "../src/assets/style/CSS/App/App.css";
 import "../src/assets/style/CSS/App/Theme.css";
 
 const App = () => {
-  const [hoverPosition, setHoverPosition] = useState({ x: 0, y: 0 });
-  const [isServicesInView, setIsServicesInView] = useState(false);
-  const [isAboutInView, setIsAboutInView] = useState(false);
-  const [isSkillsInView, setIsSkillsInView] = useState(false);
-  const [isCertificateInView, setIsCertificateInView] = useState(false);
-  const [isContactInView, setIsContactInView] = useState(false);
+  const [activeSection, setActiveSection] = useState(null);
+  const hoverEffectRef = useRef(null);
   const [isLoading, setIsLoading] = useState(true); // State for loading
   const [theme, setTheme] = useState(() => {
     try {
@@ -245,96 +241,107 @@ const App = () => {
   const contactSectionRef = useRef(null);
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setHoverPosition({ x: e.x, y: e.y });
+    if (isLoading) return;
+    const hoverMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let frame = null;
+    let x = 0;
+    let y = 0;
+    const handlePointerMove = (event) => {
+      if (!hoverMedia.matches || event.pointerType !== "mouse") return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        const glow = hoverEffectRef.current;
+        if (glow) {
+          glow.style.left = `${x}px`;
+          glow.style.top = `${y}px`;
+        }
+      });
     };
-
-    document.body.addEventListener("mousemove", handleMouseMove);
-
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
     return () => {
-      document.body.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("pointermove", handlePointerMove);
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [isLoading]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      let servicesInView = false;
-      let aboutInView = false;
-      let skillsInView = false;
-      let certificateInView = false;
-      let contactInView = false;
+    if (isLoading) return;
+    const sections = [
+      ["home", homeSectionRef.current],
+      ["services", servicesSectionRef.current],
+      ["about", aboutSectionRef.current],
+      ["skills", skillsSectionRef.current],
+      ["certificate", certificateSectionRef.current],
+      ["contact", contactSectionRef.current],
+    ];
+    let frame = null;
+    let previousLayout = null;
+    let previousActive = null;
+    let resizePending = false;
 
-      if (servicesSectionRef.current) {
-        const servicesRect = servicesSectionRef.current.getBoundingClientRect();
-        servicesInView = servicesRect.top < window.innerHeight / 1.8;
+    const update = () => {
+      frame = null;
+      const resized = resizePending;
+      resizePending = false;
+      let y = window.scrollY;
+      const width = document.documentElement.clientWidth;
+      const sectionHeight = parseFloat(
+        getComputedStyle(homeSectionRef.current.firstElementChild).minHeight,
+      );
+      const positions = sections.map(([name, element]) => {
+        const rect = element.getBoundingClientRect();
+        return { name, top: rect.top + y, height: rect.height };
+      });
+
+      // Toolbar-only viewport changes leave section dimensions stable. On a
+      // genuine layout resize, preserve the reader's location in the same section.
+      if (resized && previousLayout &&
+          (width !== previousLayout.width || sectionHeight !== previousLayout.sectionHeight)) {
+        const { index, offset } = previousLayout;
+        const section = positions[index];
+        const target = Math.max(0, Math.min(
+          section.top + Math.min(offset, Math.max(0, section.height - 1)),
+          document.documentElement.scrollHeight - document.documentElement.clientHeight,
+        ));
+        if (Math.abs(target - y) > 1) {
+          window.scrollTo({ top: target, behavior: "instant" });
+          y = window.scrollY;
+        }
       }
 
-      if (aboutSectionRef.current) {
-        const aboutRect = aboutSectionRef.current.getBoundingClientRect();
-        aboutInView = aboutRect.top < window.innerHeight / 1.8;
+      let index = 0;
+      let active = "home";
+      for (let i = 0; i < positions.length; i += 1) {
+        // Preserve the small gap when the reader is just above a section.
+        if (positions[i].top <= y + 16) index = i;
+        if (positions[i].top < y + window.innerHeight / 1.8) active = positions[i].name;
       }
-
-      if (skillsSectionRef.current) {
-        const skillsRect = skillsSectionRef.current.getBoundingClientRect();
-        skillsInView = skillsRect.top < window.innerHeight / 1.8;
-      }
-
-      if (certificateSectionRef.current) {
-        const certificateRect =
-          certificateSectionRef.current.getBoundingClientRect();
-        certificateInView = certificateRect.top < window.innerHeight / 1.8;
-      }
-
-      if (contactSectionRef.current) {
-        const contactRect = contactSectionRef.current.getBoundingClientRect();
-        contactInView = contactRect.top < window.innerHeight / 1.8;
-      }
-
-      if (contactInView) {
-        setIsServicesInView(false);
-        setIsAboutInView(false);
-        setIsCertificateInView(false);
-        setIsSkillsInView(false);
-        setIsContactInView(true);
-      } else if (certificateInView) {
-        setIsServicesInView(false);
-        setIsAboutInView(false);
-        setIsCertificateInView(true);
-        setIsSkillsInView(false);
-        setIsContactInView(false);
-      } else if (skillsInView) {
-        setIsServicesInView(false);
-        setIsAboutInView(false);
-        setIsCertificateInView(false);
-        setIsSkillsInView(true);
-        setIsContactInView(false);
-      } else if (aboutInView) {
-        setIsServicesInView(false);
-        setIsSkillsInView(false);
-        setIsAboutInView(true);
-        setIsCertificateInView(false);
-        setIsContactInView(false);
-      } else if (servicesInView) {
-        setIsServicesInView(true);
-        setIsAboutInView(false);
-        setIsSkillsInView(false);
-        setIsCertificateInView(false);
-        setIsContactInView(false);
-      } else {
-        setIsServicesInView(false);
-        setIsAboutInView(false);
-        setIsSkillsInView(false);
-        setIsCertificateInView(false);
-        setIsContactInView(false);
+      previousLayout = { width, sectionHeight, index, offset: y - positions[index].top };
+      if (active !== previousActive) {
+        previousActive = active;
+        setActiveSection(active);
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-
+    const schedule = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update);
+    };
+    const handleResize = () => {
+      resizePending = true;
+      schedule();
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+    schedule();
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", handleResize);
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [isLoading]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -370,15 +377,15 @@ const App = () => {
       <NavbarComponent
         homeSectionRef={homeSectionRef}
         servicesSectionRef={servicesSectionRef}
-        isServicesInView={isServicesInView}
+        isServicesInView={activeSection === "services"}
         aboutSectionRef={aboutSectionRef}
-        isAboutInView={isAboutInView}
+        isAboutInView={activeSection === "about"}
         skillsSectionRef={skillsSectionRef}
-        isSkillsInView={isSkillsInView}
+        isSkillsInView={activeSection === "skills"}
         certificateSectionRef={certificateSectionRef}
-        isCertificateInView={isCertificateInView}
+        isCertificateInView={activeSection === "certificate"}
         contactSectionRef={contactSectionRef}
-        isContactInView={isContactInView}
+        isContactInView={activeSection === "contact"}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
@@ -409,7 +416,8 @@ const App = () => {
 
       <div
         className="hover-effect"
-        style={{ left: `${hoverPosition.x}px`, top: `${hoverPosition.y}px` }}
+        ref={hoverEffectRef}
+        style={{ left: 0, top: 0 }}
       ></div>
     </>
   );
